@@ -1,0 +1,41 @@
+{
+  "target_roles": [
+    "AWS Data Engineer",
+    "Data Engineer",
+    "Senior Data Engineer",
+    "Cloud Data Engineer"
+  ],
+  "experience_years_min": 3,
+  "experience_years_user": null,
+  "locations": [
+    "Hyderabad",
+    "Remote"
+  ],
+  "include_gccs": true,
+  "skills": [
+    "snowflake",
+    "dbt",
+    "airflow",
+    "python",
+    "pyspark",
+    "ai",
+    "databricks",
+    "etl",
+    "data pipelines",
+    "aws s3",
+    "aws glue",
+    "aws lambda"
+  ],
+  "outreach_mode": "gmail_draft",
+  "schedule_cron": "CRON_TZ=Asia/Kolkata 0 */2 * * *",
+  "max_recruiter_lookups_per_run": 10,
+  "candidate": {
+    "full_name": null,
+    "email": "jksurampudi5@gmail.com",
+    "phone": null,
+    "current_location": "Hyderabad",
+    "notice_period": null,
+    "linkedin_url": null,
+    "resume_path": null
+  }
+}

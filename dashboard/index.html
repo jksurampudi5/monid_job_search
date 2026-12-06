@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Data Engineer — Daily Job &amp; Recruiter Tracker</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a2f;
+      --panel-2: #18223d;
+      --border: #273459;
+      --text: #e6ecff;
+      --muted: #93a3c8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #0f172a 0%, #16213e 100%);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    h1 { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.86rem; margin-top: 4px; }
+    .meta-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .pill-info {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    button, select, input {
+      font: inherit;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+    }
+    button { cursor: pointer; font-weight: 600; font-size: 0.84rem; }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #061326; border-color: var(--accent); }
+    main { padding: 22px 28px 60px; max-width: 1500px; margin: 0 auto; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi .value { font-size: 1.85rem; font-weight: 700; margin-top: 6px; }
+    .kpi.accent .value { color: var(--accent); }
+    .kpi.green .value { color: var(--green); }
+    .kpi.amber .value { color: var(--amber); }
+    .kpi.purple .value { color: var(--accent-2); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .filters input[type="search"] { min-width: 240px; flex: 1; }
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .table-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #10172b; color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; position: sticky; top: 0; }
+    tr:hover td { background: rgba(56, 189, 248, 0.05); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      margin: 2px 3px 2px 0;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .badge.gcc { background: rgba(129, 140, 248, 0.18); border-color: var(--accent-2); color: #c7d2fe; }
+    .badge.skill { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.4); color: #bae6fd; }
+    .badge.email { background: rgba(52, 211, 153, 0.15); border-color: var(--green); color: #a7f3d0; }
+    .badge.score-high { background: rgba(52, 211, 153, 0.2); border-color: var(--green); color: var(--green); }
+    .badge.score-mid { background: rgba(251, 191, 36, 0.18); border-color: var(--amber); color: var(--amber); }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .muted { color: var(--muted); font-size: 0.8rem; }
+    .empty { padding: 36px; text-align: center; color: var(--muted); }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.7);
+      z-index: 50;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(640px, 100vw);
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      height: 100%;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .drawer pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AWS Data Engineer — Daily Job &amp; Recruiter Tracker</h1>
+      <div class="subtitle">LinkedIn &amp; Naukri via Monid · Hyderabad, Remote &amp; GCCs · Automated every 2 hours (IST)</div>
+    </div>
+    <div class="meta-actions">
+      <span class="pill-info" id="lastUpdated">Last updated: —</span>
+      <button onclick="exportLocalState()">Export Tracker JSON</button>
+      <button class="primary" onclick="location.reload()">Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpi-grid" id="kpis"></section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Daily Discovery &amp; Application History</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>New Today</th>
+              <th>Total</th>
+              <th>GCCs</th>
+              <th>With Email</th>
+              <th>Drafts</th>
+              <th>Applied</th>
+            </tr>
+          </thead>
+          <tbody id="dailyBody"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Recent Automated Runs</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp (IST)</th>
+              <th>Added</th>
+              <th>Updated</th>
+              <th>Total Tracked</th>
+            </tr>
+          </thead>
+          <tbody id="runsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="filters">
+      <input type="search" id="q" placeholder="Search title, company, Job ID, recruiter, or skill..." oninput="renderTable()" />
+      <select id="srcFilter" onchange="renderTable()">
+        <option value="all">All Sources</option>
+        <option value="LinkedIn">LinkedIn</option>
+        <option value="Naukri">Naukri</option>
+      </select>
+      <select id="locFilter" onchange="renderTable()">
+        <option value="all">Hyderabad + Remote</option>
+        <option value="hyderabad">Hyderabad</option>
+        <option value="remote">Remote</option>
+      </select>
+      <select id="statusFilter" onchange="renderTable()">
+        <option value="all">All Statuses</option>
+        <option value="New">New</option>
+        <option value="Draft Created">Draft Created</option>
+        <option value="Applied">Applied</option>
+        <option value="Interview">Interview</option>
+        <option value="Offer">Offer</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+      <label class="toggle"><input type="checkbox" id="gccOnly" onchange="renderTable()" /> GCC Only</label>
+      <label class="toggle"><input type="checkbox" id="emailOnly" onchange="renderTable()" /> Has Recruiter Email</label>
+    </section>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Score</th>
+            <th>Job &amp; Company</th>
+            <th>Location / Exp</th>
+            <th>Matched Skills</th>
+            <th>Recruiter</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="jobsBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer(event)">
+    <div class="drawer" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;">
+        <div>
+          <h2 id="dTitle" style="margin:0;color:var(--text);text-transform:none;"></h2>
+          <div id="dMeta" class="muted" style="margin-top:4px;"></div>
+        </div>
+        <button onclick="closeDrawer()">Close</button>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
+      <div id="dRecruiter"></div>
+      <div id="dLinks" style="margin:12px 0;"></div>
+      <div id="dSkills" style="margin:12px 0;"></div>
+      <h3 style="font-size:0.9rem;color:var(--muted);margin-bottom:6px;">Notes</h3>
+      <textarea id="dNotes" rows="3" style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;" oninput="saveCurrentNote()"></textarea>
+      <h3 style="font-size:0.9rem;color:var(--muted);margin:14px 0 6px;">Job Description</h3>
+      <pre id="dJd"></pre>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script>
+    const DATA = window.JOB_TRACKER_DATA || { generated_at: null, jobs: [], daily_stats: [], runs_log: [] };
+    const LOCAL_KEY = "aws_de_job_tracker_overrides_v1";
+    let overrides = JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}");
+    let activeJobUid = null;
+
+    function getJobStatus(job) {
+      return (overrides[job.uid] && overrides[job.uid].status) || job.status || "New";
+    }
+    function getJobNotes(job) {
+      return (overrides[job.uid] && overrides[job.uid].notes !== undefined)
+        ? overrides[job.uid].notes
+        : (job.notes || "");
+    }
+    function setStatus(uid, val) {
+      overrides[uid] = overrides[uid] || {};
+      overrides[uid].status = val;
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(overrides));
+      renderKPIs();
+    }
+    function saveCurrentNote() {
+      if (!activeJobUid) return;
+      overrides[activeJobUid] = overrides[activeJobUid] || {};
+      overrides[activeJobUid].notes = document.getElementById("dNotes").value;
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(overrides));
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function renderKPIs() {
+      const jobs = DATA.jobs || [];
+      const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+      const newToday = jobs.filter(j => j.first_seen_date === today).length;
+      const gccCount = jobs.filter(j => j.is_gcc).length;
+      const withEmail = jobs.filter(j => j.recruiter_email).length;
+      const drafts = jobs.filter(j => getJobStatus(j) === "Draft Created").length;
+      const applied = jobs.filter(j => ["Applied", "Interview", "Offer"].includes(getJobStatus(j))).length;
+
+      const cards = [
+        { label: "Total Jobs", value: jobs.length, cls: "accent" },
+        { label: "New Today", value: newToday, cls: "" },
+        { label: "GCC Roles", value: gccCount, cls: "purple" },
+        { label: "Recruiter Emails", value: withEmail, cls: "green" },
+        { label: "Drafts Ready", value: drafts, cls: "amber" },
+        { label: "Applied / Active", value: applied, cls: "green" }
+      ];
+      document.getElementById("kpis").innerHTML = cards.map(c =>
+        `<div class="kpi ${c.cls}"><div class="label">${c.label}</div><div class="value">${c.value}</div></div>`
+      ).join("");
+    }
+
+    function renderHistory() {
+      const daily = DATA.daily_stats || [];
+      document.getElementById("dailyBody").innerHTML = daily.length
+        ? daily.slice(0, 10).map(d => `
+            <tr>
+              <td>${esc(d.date)}</td>
+              <td>${d.new_jobs}</td>
+              <td>${d.total_jobs}</td>
+              <td>${d.gcc_jobs}</td>
+              <td>${d.with_email}</td>
+              <td>${d.drafts_created}</td>
+              <td>${d.applied}</td>
+            </tr>`).join("")
+        : `<tr><td colspan="7" class="muted">No daily snapshots yet. Run the pipeline to populate data.</td></tr>`;
+
+      const runs = DATA.runs_log || [];
+      document.getElementById("runsBody").innerHTML = runs.length
+        ? runs.slice(0, 8).map(r => `
+            <tr>
+              <td>${esc(r.timestamp)}</td>
+              <td>+${r.added}</td>
+              <td>${r.updated}</td>
+              <td>${r.total_jobs}</td>
+            </tr>`).join("")
+        : `<tr><td colspan="4" class="muted">No runs recorded yet.</td></tr>`;
+    }
+
+    function renderTable() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const src = document.getElementById("srcFilter").value;
+      const loc = document.getElementById("locFilter").value;
+      const st = document.getElementById("statusFilter").value;
+      const gccOnly = document.getElementById("gccOnly").checked;
+      const emailOnly = document.getElementById("emailOnly").checked;
+
+      const filtered = (DATA.jobs || []).filter(j => {
+        if (src !== "all" && j.source !== src) return false;
+        if (loc === "hyderabad" && !String(j.location || "").toLowerCase().includes("hyderabad")) return false;
+        if (loc === "remote" && !String((j.location || "") + " " + (j.workplace_type || "")).toLowerCase().includes("remote")) return false;
+        if (st !== "all" && getJobStatus(j) !== st) return false;
+        if (gccOnly && !j.is_gcc) return false;
+        if (emailOnly && !j.recruiter_email) return false;
+        if (q) {
+          const hay = [j.job_id, j.title, j.company, j.location, j.recruiter_name, j.recruiter_email, ...(j.matched_skills || [])].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById("jobsBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty">No matching jobs yet. Complete Gmail sign-in &amp; profile setup to run the first discovery batch.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(j => {
+        const curStatus = getJobStatus(j);
+        const scoreCls = j.match_score >= 65 ? "score-high" : "score-mid";
+        const skillsHtml = (j.matched_skills || []).slice(0, 6).map(s => `<span class="badge skill">${esc(s)}</span>`).join("");
+        const extraSkills = (j.matched_skills || []).length > 6 ? `<span class="muted">+${j.matched_skills.length - 6}</span>` : "";
+        const recHtml = j.recruiter_email
+          ? `<div><strong>${esc(j.recruiter_name || "Recruiter")}</strong></div>
+             <div class="badge email">${esc(j.recruiter_email)}</div>
+             <div class="muted">${esc(j.recruiter_source || "")}</div>`
+          : `<span class="muted">Pending lookup</span>`;
+        const statuses = ["New", "Draft Created", "Applied", "Interview", "Offer", "Rejected"];
+        return `
+          <tr>
+            <td><span class="badge ${scoreCls}">${j.match_score}%</span><div class="muted">${esc(j.source)}</div></td>
+            <td>
+              <strong>${esc(j.title)}</strong>
+              <div>${esc(j.company)} ${j.is_gcc ? '<span class="badge gcc">GCC</span>' : ''}</div>
+              <div class="muted">ID: ${esc(j.job_id)} · Posted: ${esc(j.posted_at || "—")}</div>
+            </td>
+            <td>
+              <div>${esc(j.location || "—")}</div>
+              <div class="muted">${esc(j.experience_text || j.workplace_type || "")}</div>
+            </td>
+            <td>${skillsHtml}${extraSkills}</td>
+            <td>${recHtml}</td>
+            <td>
+              <select onchange="setStatus('${esc(j.uid)}', this.value)">
+                ${statuses.map(s => `<option value="${s}" ${s === curStatus ? "selected" : ""}>${s}</option>`).join("")}
+              </select>
+            </td>
+            <td>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <button onclick="openDrawer('${esc(j.uid)}')">View JD</button>
+                ${j.apply_url ? `<a href="${esc(j.apply_url)}" target="_blank" rel="noopener">Apply Link ↗</a>` : ""}
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function openDrawer(uid) {
+      const job = (DATA.jobs || []).find(j => j.uid === uid);
+      if (!job) return;
+      activeJobUid = uid;
+      document.getElementById("dTitle").textContent = `${job.title} — ${job.company}`;
+      document.getElementById("dMeta").textContent = `Job ID: ${job.job_id} · ${job.source} · ${job.location} · Match: ${job.match_score}%`;
+      document.getElementById("dRecruiter").innerHTML = job.recruiter_email
+        ? `<div class="badge email">Recruiter: ${esc(job.recruiter_name || "Contact")} &lt;${esc(job.recruiter_email)}&gt;</div>`
+        : `<div class="muted">No recruiter email enriched yet.</div>`;
+      document.getElementById("dLinks").innerHTML = [
+        job.job_url ? `<a href="${esc(job.job_url)}" target="_blank" rel="noopener">Job Listing ↗</a>` : "",
+        job.apply_url && job.apply_url !== job.job_url ? `<a href="${esc(job.apply_url)}" target="_blank" rel="noopener">Direct Apply ↗</a>` : ""
+      ].filter(Boolean).join(" · ");
+      document.getElementById("dSkills").innerHTML = (job.matched_skills || []).map(s => `<span class="badge skill">${esc(s)}</span>`).join("");
+      document.getElementById("dNotes").value = getJobNotes(job);
+      document.getElementById("dJd").textContent = job.jd_text || "No description stored.";
+      document.getElementById("drawerBackdrop").classList.add("open");
+    }
+
+    function closeDrawer(e) {
+      if (!e || e.target.id === "drawerBackdrop") {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+        activeJobUid = null;
+      }
+    }
+
+    function exportLocalState() {
+      const merged = (DATA.jobs || []).map(j => ({
+        ...j,
+        status: getJobStatus(j),
+        notes: getJobNotes(j)
+      }));
+      const blob = new Blob([JSON.stringify(merged, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "job_tracker_export.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("lastUpdated").textContent = "Last updated: " + (DATA.generated_at || "Never");
+    renderKPIs();
+    renderHistory();
+    renderTable();
+  </script>
+</body>
+</html>

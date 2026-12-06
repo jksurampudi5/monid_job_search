@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-12-06T23:43:56+05:30",
+    "added": 46,
+    "updated": 0,
+    "total_jobs": 46
+  },
+  {
+    "timestamp": "2026-12-06T23:44:18+05:30",
+    "added": 22,
+    "updated": 46,
+    "total_jobs": 68
+  },
+  {
+    "timestamp": "2026-12-06T23:44:45+05:30",
+    "added": 0,
+    "updated": 68,
+    "total_jobs": 68
+  }
+]
