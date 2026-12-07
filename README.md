@@ -8,7 +8,7 @@ Once GitHub Pages is enabled in repository **Settings → Pages → Source: GitH
 - `https://jksurampudi5.github.io/monid_job_search/`
 
 ## Structure
-- `dashboard/index.html` + `dashboard/data.js` — Interactive static dashboard (KPIs, daily history, GCC filter, Hyderabad/Remote filter, skill matches, recruiter email, full JD drawer, status tracker).
+- `index.html` + `dashboard/data.js` — Interactive static dashboard (KPIs, daily history, GCC filter, Hyderabad/Remote filter, skill matches, recruiter email, full JD drawer, status tracker).
 - `scripts/job_pipeline.py` — Normalizes LinkedIn & Naukri Monid outputs, deduplicates by `source:job_id`, tags GCC employers, scores skill matches, and rebuilds `dashboard/data.js`.
 - `scripts/prepare_drafts.py` — Generates personalized Markdown outreach drafts in `outbox/` for Gmail draft creation.
 - `config/profile.json` & `config/gcc_companies.json` — Search criteria and GCC employer list.
